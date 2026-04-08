@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V.Design  — Designer de Identidade Visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: rgba(201,168,76,0.15);
+  --black: #0a0a0a;
+  --dark: #111111;
+  --dark2: #161616;
+  --dark3: #1e1e1e;
+  --white: #f5f0e8;
+  --white-dim: rgba(245,240,232,0.6);
+  --white-muted: rgba(245,240,232,0.3);
+  --border: rgba(201,168,76,0.2);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Syne', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ===== CURSOR ===== */
+.cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, border-color 0.3s;
+}
+body:has(a:hover) .cursor { width: 14px; height: 14px; background: var(--gold-light); }
+body:has(a:hover) .cursor-ring { width: 50px; height: 50px; border-color: var(--gold); }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ===== NOISE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  padding: 1.5rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--border);
+  padding: 10px 22px;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+  border-radius: 2px;
+}
+.nav-cta:hover { background: var(--gold); color: var(--black) !important; }
+
+/* ===== HERO ===== */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0 4rem;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ==== TROQUE PELO CAMINHO DA SUA FOTO DE FUNDO ==== */
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  background: url('assets/hero-bg.jpg') center/cover no-repeat;
+  opacity: 0.18;
+  filter: grayscale(30%);
+}
+
+.hero-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 60% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+              linear-gradient(135deg, var(--black) 0%, transparent 50%, var(--black) 100%);
+}
+
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 8vw, 110px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -1px;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.4s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 300;
+}
+.hero-title strong {
+  font-weight: 600;
+  display: block;
+}
+
+.hero-desc {
+  font-size: 15px;
+  color: var(--white-dim);
+  max-width: 420px;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.6s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.8s forwards;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+.btn-ghost {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s;
+}
+.btn-ghost:hover { color: var(--gold); }
+.btn-ghost::after { content: '→'; }
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white-muted);
+  animation: pulse 2s infinite;
+  z-index: 2;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+.hero-number {
+  position: absolute;
+  right: 4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-size: 200px;
+  font-weight: 300;
+  color: rgba(201,168,76,0.04);
+  letter-spacing: -8px;
+  z-index: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ===== MARQUEE ===== */
+.marquee-section {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.2rem 0;
+  overflow: hidden;
+  background: var(--dark);
+}
+.marquee-track {
+  display: flex;
+  gap: 0;
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+}
+.marquee-item {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--white-muted);
+  padding: 0 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  flex-shrink: 0;
+}
+.marquee-item::after {
+  content: '✦';
+  color: var(--gold);
+  font-style: normal;
+  font-size: 10px;
+}
+
+/* ===== SOBRE ===== */
+#sobre {
+  padding: 8rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sobre-photo-wrapper {
+  position: relative;
+}
+
+/* ==== TROQUE PELA SUA FOTO DE PERFIL ==== */
+.sobre-photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+  filter: grayscale(20%);
+}
+
+.sobre-photo-placeholder {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: var(--dark3);
+  border: 2px dashed var(--border);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--white-muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+.sobre-photo-placeholder .icon { font-size: 36px; opacity: 0.4; }
+.sobre-photo-placeholder small { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.5; }
+
+.sobre-photo-border {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: -24px;
+  bottom: -24px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  z-index: -1;
+}
+
+.sobre-gold-tag {
+  position: absolute;
+  bottom: -1.5rem;
+  right: -1.5rem;
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  border-radius: 2px;
+}
+
+.sobre-content {}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: center;
+}
+.section-label::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+.sobre-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 1.75rem;
+}
+.sobre-title em { font-style: italic; color: var(--gold); }
+
+.sobre-text {
+  color: var(--white-dim);
+  line-height: 1.9;
+  margin-bottom: 1rem;
+  font-size: 14.5px;
+}
+
+.sobre-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--border);
+  margin: 1.75rem auto;
+}
+
+.sobre-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1.5rem;
+  justify-content: center;
+}
+.skill-pill {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--white-dim);
+  transition: border-color 0.3s, color 0.3s;
+}
+.skill-pill:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ===== PORTFOLIO ===== */
+#portfolio {
+  padding: 8rem 4rem;
+  background: var(--dark);
+}
+
+.portfolio-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 4rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.portfolio-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 300;
+  line-height: 1.0;
+}
+.portfolio-title em { font-style: italic; color: var(--gold); }
+
+.portfolio-filter {
+  display: flex;
+  gap: 1rem;
+}
+.filter-btn {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--white-muted);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.3s;
+  font-family: var(--font-ui);
+}
+.filter-btn.active,
+.filter-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Cards com layout variado */
+.p-card { grid-column: span 4; }
+.p-card.wide { grid-column: span 6; }
+.p-card.xwide { grid-column: span 8; }
+.p-card.full { grid-column: span 12; }
+
+.portfolio-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--dark3);
+  aspect-ratio: 4/3;
+  cursor: pointer;
+  group: true;
+}
+.p-card.wide .portfolio-card { aspect-ratio: 16/9; }
+.p-card.full .portfolio-card { aspect-ratio: 21/8; }
+
+/* ==== PLACEHOLDER — TROQUE src PELA URL DA SUA IMAGEM ==== */
+.portfolio-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.5s;
+  filter: grayscale(20%);
+}
+.portfolio-card:hover img {
+  transform: scale(1.06);
+  filter: grayscale(0%);
+}
+
+.card-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--dark3);
+  border: 2px dashed rgba(201,168,76,0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--white-muted);
+}
+.card-placeholder .ph-icon { font-size: 28px; opacity: 0.3; }
+.card-placeholder .ph-label { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; opacity: 0.4; }
+.card-placeholder .ph-num { font-family: var(--font-display); font-size: 40px; opacity: 0.08; position: absolute; }
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.2) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.75rem;
+  pointer-events: none;
+}
+.portfolio-card:hover .card-overlay { opacity: 1; pointer-events: auto; }
+
+.card-cat {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.card-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.card-sub {
+  font-size: 12px;
+  color: var(--white-muted);
+}
+.card-arrow {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.8);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.portfolio-card:hover .card-arrow { opacity: 1; transform: rotate(0) scale(1); }
+
+/* ===== LIGHTBOX ===== */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  z-index: 10000;
+}
+.lightbox-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+.lightbox-content {
+  position: relative;
+  max-width: min(100%, 980px);
+  max-height: min(100%, 90vh);
+  width: 100%;
+}
+.lightbox-img {
+  width: 100%;
+  height: auto;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45);
+}
+.lightbox-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+.lightbox-close:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* ===== SERVICES ===== */
+#servicos {
+  padding: 8rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 4rem;
+}
+
+.service-card {
+  padding: 3rem 2.5rem;
+  background: var(--dark2);
+  border-right: 1px solid var(--border);
+  transition: background 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card:last-child { border-right: none; }
+.service-card:hover { background: var(--dark3); }
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-num {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 300;
+  color: rgba(201,168,76,0.12);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+
+.service-icon {
+  font-size: 28px;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+
+.service-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  color: var(--white);
+}
+
+.service-desc {
+  font-size: 13.5px;
+  color: var(--white-muted);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.service-tag {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 20px;
+  color: rgba(201,168,76,0.6);
+}
+
+/* ===== PROCESS ===== */
+#processo {
+  padding: 8rem 4rem;
+  background: var(--dark);
+}
+
+.process-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 4rem;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), var(--border), transparent);
+}
+
+.process-step {
+  text-align: center;
+  position: relative;
+}
+
+.step-num-wrap {
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  background: var(--dark);
+  position: relative;
+  z-index: 2;
+  transition: border-color 0.3s, background 0.3s;
+}
+.process-step:hover .step-num-wrap { border-color: var(--gold); background: var(--gold-dim); }
+
+.step-num {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+}
+
+.step-desc {
+  font-size: 13px;
+  color: var(--white-muted);
+  line-height: 1.7;
+}
+
+/* ===== DEPOIMENTOS ===== */
+#depoimentos {
+  padding: 8rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+
+.testimonial-card {
+  padding: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--dark2);
+  position: relative;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.testimonial-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+.testimonial-card::before {
+  content: '"';
+  font-family: var(--font-display);
+  font-size: 80px;
+  font-weight: 300;
+  color: var(--gold);
+  opacity: 0.2;
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+  line-height: 1;
+}
+
+.testimonial-stars {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 1.25rem;
+}
+
+.testimonial-text {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--white-dim);
+  margin-bottom: 2rem;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==== TROQUE SRC PELAS FOTOS DOS CLIENTES ==== */
+.author-photo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.author-photo-placeholder {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.author-info {}
+.author-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+}
+.author-role {
+  font-size: 11px;
+  color: var(--white-muted);
+  letter-spacing: 0.5px;
+}
+
+/* ===== STATS ===== */
+.stats-bar {
+  background: var(--gold);
+  padding: 4rem;
+}
+.stats-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+.stat-num-big {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 600;
+  color: var(--black);
+  line-height: 1;
+  display: block;
+}
+.stat-label-big {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(10,10,10,0.6);
+  margin-top: 6px;
+  display: block;
+}
+
+/* ===== CONTATO ===== */
+#contato {
+  padding: 8rem 4rem;
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+#contato::before {
+  content: 'CONTATO';
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 220px;
+  font-weight: 700;
+  color: rgba(201,168,76,0.03);
+  letter-spacing: -10px;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.contato-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.contato-title {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 300;
+  line-height: 1.0;
+  margin-bottom: 1.5rem;
+}
+.contato-title em { font-style: italic; color: var(--gold); }
+
+.contato-desc {
+  font-size: 15px;
+  color: var(--white-muted);
+  line-height: 1.8;
+  margin-bottom: 3rem;
+}
+
+.contato-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: left;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+
+.form-group label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white-muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  color: var(--white);
+  padding: 14px 18px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.3s;
+  resize: vertical;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+}
+.form-group select option { background: var(--dark3); }
+
+.form-submit {
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 18px 48px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+.form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+.contato-links {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border);
+}
+.contato-link {
+  text-align: center;
+  text-decoration: none;
+}
+.contato-link-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white-muted);
+  margin-bottom: 6px;
+  display: block;
+}
+.contato-link-value {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--white);
+  transition: color 0.3s;
+}
+.contato-link:hover .contato-link-value { color: var(--gold); }
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 2.5rem 4rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--black);
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+}
+.footer-logo span { color: var(--gold); }
+
+.footer-copy {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--white-muted);
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1.25rem;
+}
+.footer-social {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--white-muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-social:hover { color: var(--gold); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  nav { padding: 1.25rem 2rem; }
+  .nav-links { display: none; }
+  #hero { padding: 0 2rem; }
+  #sobre { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+  #portfolio { padding: 5rem 2rem; }
+  .portfolio-grid { display: flex; flex-direction: column; }
+  .portfolio-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  #contato { padding: 5rem 2rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .contato-links { flex-direction: column; align-items: center; gap: 1.5rem; }
+  footer { flex-direction: column; gap: 1.25rem; text-align: center; padding: 2rem; }
+  #servicos, #processo, #depoimentos { padding: 5rem 2rem; }
+  .hero-number { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Victor<span>.</span>Design</a>
+  <ul class="nav-links">
+    <li><a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a></li>
+    <li><a href="#portfolio" data-pt="Portfólio" data-en="Portfolio">Portfólio</a></li>
+    <li><a href="#servicos" data-pt="Serviços" data-en="Services">Serviços</a></li>
+  </ul>
+  <a href="#" class="nav-cta" id="lang-switch" data-pt="EN" data-en="PT">EN</a>
+  <a href="#contato" class="nav-cta" data-pt="Solicitar Projeto" data-en="Request Project">Solicitar Projeto</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <!-- ===== TROQUE 'assets/hero-bg.jpg' PELA SUA IMAGEM DE FUNDO ===== -->
+    <div class="hero-bg-img"></div>
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-grid-lines"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-pt="Designer de Identidade Visual" data-en="Visual Identity Designer">Designer de Identidade Visual</p>
+    <h1 class="hero-title" data-pt="Marcas que<br><em>ficam</em> na<br><strong>memória.</strong>" data-en="Brands that<br><em>stay</em> in<br><strong>memory.</strong>">
+      Marcas que<br>
+      <em>ficam</em> na<br>
+      <strong>memória.</strong>
+    </h1>
+    <p class="hero-desc" data-pt="Crio identidades visuais premium para empresas que querem se destacar. Do conceito aos arquivos finais — com elegância, estratégia e propósito." data-en="I create premium visual identities for companies that want to stand out. From concept to final files — with elegance, strategy and purpose.">
+      Crio identidades visuais premium para empresas que querem se destacar. Do conceito aos arquivos finais — com elegância, estratégia e propósito.
+    </p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary" data-pt="Ver Trabalhos" data-en="See Works">Ver Trabalhos</a>
+      <a href="#contato" class="btn-ghost" data-pt="Falar Comigo" data-en="Talk to Me">Falar Comigo</a>
+    </div>
+  </div>
+
+  <div class="hero-number">M</div>
+
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item" data-pt="Identidade Visual" data-en="Visual Identity">Identidade Visual</span>
+    <span class="marquee-item" data-pt="Logomarcas Premium" data-en="Premium Logos">Logomarcas Premium</span>
+    <span class="marquee-item" data-pt="Branding Estratégico" data-en="Strategic Branding">Branding Estratégico</span>
+    <span class="marquee-item" data-pt="Manual da Marca" data-en="Brand Manual">Manual da Marca</span>
+    <span class="marquee-item" data-pt="Design Editorial" data-en="Editorial Design">Design Editorial</span>
+    <span class="marquee-item" data-pt="Papelaria Corporativa" data-en="Corporate Stationery">Papelaria Corporativa</span>
+    <span class="marquee-item" data-pt="Identidade Visual" data-en="Visual Identity">Identidade Visual</span>
+    <span class="marquee-item" data-pt="Logomarcas Premium" data-en="Premium Logos">Logomarcas Premium</span>
+    <span class="marquee-item" data-pt="Branding Estratégico" data-en="Strategic Branding">Branding Estratégico</span>
+    <span class="marquee-item" data-pt="Manual da Marca" data-en="Brand Manual">Manual da Marca</span>
+    <span class="marquee-item" data-pt="Design Editorial" data-en="Editorial Design">Design Editorial</span>
+    <span class="marquee-item" data-pt="Papelaria Corporativa" data-en="Corporate Stationery">Papelaria Corporativa</span>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-photo-wrapper reveal">
+  </div>
+
+  <div class="sobre-content">
+    <p class="section-label reveal" data-pt="Sobre mim" data-en="About me">Sobre mim</p>
+    <h2 class="sobre-title reveal reveal-delay-1" data-pt="Designer apaixonado<br>por <em>marcas que falam.</em>" data-en="Passionate designer<br>for <em>brands that speak.</em>">
+      Designer apaixonado<br>por <em>marcas que falam.</em>
+    </h2>
+    <p class="sobre-text reveal reveal-delay-2" data-pt="Sou Victor Hugo, designer especializado em identidade visual com mais de 3 anos de experiência transformando ideias em marcas poderosas. Trabalho com empreendedores, startups e empresas consolidadas que querem uma presença visual à altura do seu valor." data-en="I am Victor Hugo, designer specialized in visual identity with more than 3 years of experience transforming ideas into powerful brands. I work with entrepreneurs, startups and established companies that want a visual presence worthy of their value.">
+      Sou Victor Hugo, designer especializado em identidade visual com mais de 3 anos de experiência transformando ideias em marcas poderosas. Trabalho com empreendedores, startups e empresas consolidadas que querem uma presença visual à altura do seu valor.
+    </p>
+    <p class="sobre-text reveal reveal-delay-2" data-pt="Minha abordagem vai além do estético — entendo o mercado, o público e os objetivos do negócio antes de criar qualquer símbolo. O resultado são identidades com personalidade real, não apenas logos bonitos." data-en="My approach goes beyond the aesthetic — I understand the market, the audience and the business objectives before creating any symbol. The result is identities with real personality, not just pretty logos.">
+      Minha abordagem vai além do estético — entendo o mercado, o público e os objetivos do negócio antes de criar qualquer símbolo. O resultado são identidades com personalidade real, não apenas logos bonitos.
+    </p>
+
+    <div class="sobre-divider reveal"></div>
+
+    <div class="sobre-skills reveal reveal-delay-3">
+      <span class="skill-pill" data-pt="Logotipos" data-en="Logos">Logotipos</span>
+      <span class="skill-pill" data-pt="Identidade Visual" data-en="Visual Identity">Identidade Visual</span>
+      <span class="skill-pill" data-pt="Branding" data-en="Branding">Branding</span>
+      <span class="skill-pill" data-pt="Papelaria" data-en="Stationery">Papelaria</span>
+      <span class="skill-pill" data-pt="Adobe Illustrator" data-en="Adobe Illustrator">Adobe Illustrator</span>
+      <span class="skill-pill" data-pt="Figma" data-en="Figma">Figma</span>
+      <span class="skill-pill" data-pt="Photoshop" data-en="Photoshop">Photoshop</span>
+      <span class="skill-pill" data-pt="Manual da Marca" data-en="Brand Manual">Manual da Marca</span>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header reveal">
+    <div>
+      <p class="section-label" data-pt="Trabalhos" data-en="Works">Trabalhos (Projetos pessoais)</p>
+      <h2 class="portfolio-title" data-pt="Portfólio <em>selecionado</em>" data-en="Selected <em>portfolio</em>">Portfólio <em>selecionado</em></h2>
+    </div>
+    <div class="portfolio-filter">
+      <button class="filter-btn" data-pt="Logotipos" data-en="Logos">Logotipos</button>
+    </div>
+  </div>
+
+  <div class="portfolio-grid">
+
+    <!-- ===== CARD 1 — DESTAQUE GRANDE ===== -->
+    <div class="p-card xwide reveal">
+      <div class="portfolio-card">
+       <img src="assets/projeto-1.png" alt="Projeto 1">
+        <div class="card-placeholder">
+          <div class="ph-num">01</div>
+          <span class="ph-icon">🖼️</span>
+          <span class="ph-label">assets/projeto-1.png</span>
+        </div>
+        <div class="card-overlay">
+          <span class="card-cat" data-pt="Identidade Premium · Joalheria" data-en="Quinta do Serra">Quinta do Serra </span>
+          <p class="card-sub" data-pt="Substitua pela descrição do projeto" data-en="A brand for a premium winery in the mountain region. The vintage-style label, featuring the silhouette of the mountain and vines, positions the product as artisanal and of origin — perfect for the fine wine market and gastronomic experiences.">Marca para uma vinícola premium da região serrana. O estilo de selo vintage com a silhueta da montanha e as videiras posiciona o produto como artesanal e de origem — perfeito para o mercado de vinhos finos e experiências gastronômicas.</p>
+          <span class="card-arrow">↗</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CARD 2 ===== -->
+    <div class="p-card reveal reveal-delay-1">
+      <div class="portfolio-card">
+        <img src="assets/projeto-2.png" alt="Projeto 2">
+        <div class="card-placeholder">
+          <div class="ph-num">02</div>
+          <span class="ph-icon">🖼️</span>
+          <span class="ph-label">assets/projeto-2.png</span>
+        </div>
+        <div class="card-overlay">
+          <span class="card-cat" data-pt="Logotipo · Alimentação" data-en="Aurvm Joalheria">Aurvm Joalheria</span>
+          <h3 class="card-title" data-pt="Nome do Cliente 02" data-en="Aurvm Joalheria">Aurvm Joalheria</h3>
+          <span class="card-arrow">↗</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CARD 3 ===== -->
+    <div class="p-card reveal reveal-delay-2">
+      <div class="portfolio-card">
+        <img src="assets/projeto-3.png" alt="Projeto 3">
+        <div class="card-placeholder">
+          <div class="ph-num">03</div>
+          <span class="ph-icon">🖼️</span>
+          <span class="ph-label">assets/projeto-3.jpg</span>
+        </div>
+        <div class="card-overlay">
+          <span class="card-cat" data-pt="Branding · Tecnologia" data-en="Nexus Tech">Nexus Tech</span>
+          <h3 class="card-title" data-pt="Nome do Cliente 03" data-en="Nexus Tech">Nexus Tech</h3>
+          <span class="card-arrow">↗</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CARD 4 ===== -->
+    <div class="p-card reveal">
+      <div class="portfolio-card">
+       <img src="assets/projeto-4.png" alt="Projeto 4">
+        <div class="card-placeholder">
+          <div class="ph-num">04</div>
+          <span class="ph-icon">🖼️</span>
+          <span class="ph-label">assets/projeto-4.png</span>
+        </div>
+        <div class="card-overlay">
+          <span class="card-cat" data-pt="Logotipo · Moda" data-en="Tucbot Automation">Tucbot · Automação</span>
+          <h3 class="card-title" data-pt="Nome do Cliente 04" data-en="Tucbot Automation">Tucbot · Automação</h3>
+          <span class="card-arrow">↗</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CARD 5 — WIDE ===== -->
+    <div class="p-card wide reveal reveal-delay-1">
+      <div class="portfolio-card">
+       <img src="assets/projeto-5.png" alt="Projeto 5">
+        <div class="card-placeholder">
+          <div class="ph-num">05</div>
+          <span class="ph-icon">🖼️</span>
+          <span class="ph-label">assets/projeto-5.png</span>
+        </div>
+        <div class="card-overlay">
+          <span class="card-cat"> Luma Arquitetura</span>
+          <h3 class="card-title"> Luma Arquitetura</h3>
+          <span class="card-arrow">↗</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CARD 6 ===== -->
+    <div class="p-card reveal reveal-delay-2">
+      <div class="portfolio-card">
+          <img src="assets/projeto-6.png" alt="Projeto 6">
+        <div class="card-placeholder">
+          <div class="ph-num">06</div>
+          <span class="ph-icon">🖼️</span>
+          <span class="ph-label">assets/projeto-6.png</span>
+        </div>
+        <div class="card-overlay">
+          <span class="card-cat">Maison Léa</span>
+          <h3 class="card-title">Maison Léa</h3>
+          <span class="card-arrow">↗</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CARD 7 — FULL WIDTH ===== -->
+    <div class="p-card full reveal">
+      <div class="portfolio-card">
+          <img src="assets/projeto-7.png" alt="Projeto 7">
+        <div class="card-placeholder">
+          <div class="ph-num">07</div>
+          <span class="ph-icon">🖼️</span>
+          <span class="ph-label">assets/projeto-7.png — Imagem panorâmica (destaque especial)</span>
+        </div>
+        <div class="card-overlay">
+          <span class="card-cat">sVerde Raiz Orgânicos</span>
+          <h3 class="card-title"> Verde Raiz Orgânicos — Destaque Especial</h3>
+          <p class="card-sub">Marca desenvolvida para um negócio de alimentos naturais e orgânicos. A ilustração botânica circular reforça a conexão com a terra e o processo artesanal, enquanto a paleta terrosa comunica autenticidade sem abrir mão do refinamento.</p>
+          <span class="card-arrow">↗</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="reveal">
+      <span class="stat-num-big">30+</span>
+      <span class="stat-label-big">Projetos entregues</span>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <span class="stat-num-big">3</span>
+      <span class="stat-label-big">Anos de experiência</span>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <span class="stat-num-big">98%</span>
+      <span class="stat-label-big">Taxa de aprovação</span>
+    </div>
+    <div class="reveal reveal-delay-3">
+      <span class="stat-num-big">10+</span>
+      <span class="stat-label-big">Clientes recorrentes</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <p class="section-label reveal" data-pt="O que ofereço" data-en="What I offer">O que ofereço</p>
+  <h2 class="portfolio-title reveal reveal-delay-1" style="margin-bottom:0" data-pt="Serviços <em>disponíveis</em>" data-en="Available <em>services</em>">Serviços <em>disponíveis</em></h2>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <span class="service-icon">✦</span>
+      <h3 class="service-title" data-pt="Logotipo" data-en="Logo">Logotipo</h3>
+      <p class="service-desc" data-pt="Criação de logotipo profissional com 2 a 3 conceitos iniciais distintos. Design pensado para posicionamento premium e versatilidade de uso." data-en="Creation of professional logo with 2 to 3 distinct initial concepts. Design thought for premium positioning and versatility of use.">
+        Criação de logotipo profissional com 2 a 3 conceitos iniciais distintos. Design pensado para posicionamento premium e versatilidade de uso.
+      </p>
+      <div class="service-tags">
+        <span class="service-tag" data-pt="2–3 Conceitos" data-en="2–3 Concepts">2–3 Conceitos</span>
+        <span class="service-tag" data-pt="Revisões" data-en="Revisions">Revisões</span>
+        <span class="service-tag" data-pt="Arquivos finais" data-en="Final files">Arquivos finais</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <span class="service-icon">◈</span>
+      <h3 class="service-title" data-pt="Identidade Visual" data-en="Visual Identity">Identidade Visual</h3>
+      <p class="service-desc" data-pt="Desenvolvimento completo de identidade: logotipo, paleta de cores, tipografia, padrões visuais e elementos gráficos da marca." data-en="Complete identity development: logo, color palette, typography, visual patterns and brand graphic elements.">
+        Desenvolvimento completo de identidade: logotipo, paleta de cores, tipografia, padrões visuais e elementos gráficos da marca.
+      </p>
+      <div class="service-tags">
+        <span class="service-tag" data-pt="Logo + Cores" data-en="Logo + Colors">Logo + Cores</span>
+        <span class="service-tag" data-pt="Tipografia" data-en="Typography">Tipografia</span>
+        <span class="service-tag" data-pt="Papelaria" data-en="Stationery">Papelaria</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <span class="service-icon">◇</span>
+      <h3 class="service-title" data-pt="Branding Completo" data-en="Complete Branding">Branding Completo</h3>
+      <p class="service-desc" data-pt="Estratégia e criação da marca do zero: pesquisa de mercado, posicionamento, identidade visual e manual de uso da marca." data-en="Strategy and brand creation from scratch: market research, positioning, visual identity and brand usage manual.">
+        Estratégia e criação da marca do zero: pesquisa de mercado, posicionamento, identidade visual e manual de uso da marca.
+      </p>
+      <div class="service-tags">
+        <span class="service-tag" data-pt="Estratégia" data-en="Strategy">Estratégia</span>
+        <span class="service-tag" data-pt="Manual" data-en="Manual">Manual</span>
+        <span class="service-tag" data-pt="Completo" data-en="Complete">Completo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="process-inner">
+    <p class="section-label reveal" data-pt="Como trabalho" data-en="How I work">Como trabalho</p>
+    <h2 class="portfolio-title reveal reveal-delay-1" data-pt="Processo <em>criativo</em>" data-en="Creative <em>process</em>">Processo <em>criativo</em></h2>
+
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num-wrap"><span class="step-num">01</span></div>
+        <h4 class="step-title" data-pt="Briefing" data-en="Briefing">Briefing</h4>
+        <p class="step-desc" data-pt="Escuta profunda sobre o negócio, mercado, público-alvo e objetivos da marca." data-en="Deep listening about the business, market, target audience and brand objectives.">Escuta profunda sobre o negócio, mercado, público-alvo e objetivos da marca.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num-wrap"><span class="step-num">02</span></div>
+        <h4 class="step-title" data-pt="Pesquisa" data-en="Research">Pesquisa</h4>
+        <p class="step-desc" data-pt="Análise de concorrentes, referências e definição do posicionamento visual." data-en="Analysis of competitors, references and definition of visual positioning.">Análise de concorrentes, referências e definição do posicionamento visual.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num-wrap"><span class="step-num">03</span></div>
+        <h4 class="step-title" data-pt="Criação" data-en="Creation">Criação</h4>
+        <p class="step-desc" data-pt="Desenvolvimento de 2–3 conceitos distintos com apresentação detalhada." data-en="Development of 2–3 distinct concepts with detailed presentation.">Desenvolvimento de 2–3 conceitos distintos com apresentação detalhada.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num-wrap"><span class="step-num">04</span></div>
+        <h4 class="step-title" data-pt="Entrega" data-en="Delivery">Entrega</h4>
+        <p class="step-desc" data-pt="Refinamento com seu feedback e entrega dos arquivos finais em alta qualidade." data-en="Refinement with your feedback and delivery of final files in high quality.">Refinamento com seu feedback e entrega dos arquivos finais em alta qualidade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato-inner">
+    <p class="section-label reveal" style="justify-content:center" data-pt="Vamos criar juntos" data-en="Let's create together">Vamos criar juntos</p>
+    <h2 class="contato-title reveal reveal-delay-1" data-pt="Pronto para sua<br><em>nova marca?</em>" data-en="Ready for your<br><em>new brand?</em>">
+      Pronto para sua<br><em>nova marca?</em>
+    </h2>
+    <p class="contato-desc reveal reveal-delay-2" data-pt="Conte-me sobre seu projeto. Responderei em até 24 horas com um orçamento detalhado." data-en="Tell me about your project. I will respond within 24 hours with a detailed quote.">
+      Conte-me sobre seu projeto. Responderei em até 24 horas com um orçamento detalhado.
+    </p>
+
+    <form
+      class="contato-form reveal reveal-delay-2"
+      action="https://formspree.io/f/mkopezlr"
+      method="POST"
+      onsubmit="handleSubmit(event)"
+    >
+      <!-- Campo anti-spam honeypot -->
+      <input type="text" name="_gotcha" style="display:none">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label data-pt="Seu nome" data-en="Your name">Seu nome</label>
+          <input
+            type="text"
+            name="nome"
+            placeholder="Como devo te chamar?"
+            data-pt="Como devo te chamar?"
+            data-en="What should I call you?"
+            required
+          >
+        </div>
+        <div class="form-group">
+          <label data-pt="E-mail" data-en="Email">E-mail</label>
+          <input
+            type="email"
+            name="email"
+            placeholder="seu@email.com"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label data-pt="Empresa / Projeto" data-en="Company / Project">Empresa / Projeto</label>
+          <input
+            type="text"
+            name="empresa"
+            placeholder="Nome da sua empresa"
+            data-pt="Nome da sua empresa"
+            data-en="Your company name"
+          >
+        </div>
+        <div class="form-group">
+          <label data-pt="Tipo de serviço" data-en="Service type">Tipo de serviço</label>
+          <select name="servico">
+            <option data-pt="Logotipo" data-en="Logo">Logotipo</option>
+            <option data-pt="Identidade Visual Completa" data-en="Complete Visual Identity">Identidade Visual Completa</option>
+            <option data-pt="Branding + Manual" data-en="Branding + Manual">Branding + Manual</option>
+            <option data-pt="Papelaria" data-en="Stationery">Papelaria</option>
+            <option data-pt="Outro" data-en="Other">Outro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label data-pt="Conte sobre seu projeto" data-en="Tell about your project">Conte sobre seu projeto</label>
+        <textarea
+          name="mensagem"
+          rows="5"
+          placeholder="Descreva sua empresa, público-alvo, estilo que imagina e qualquer referência que goste..."
+          data-pt="Descreva sua empresa, público-alvo, estilo que imagina e qualquer referência que goste..."
+          data-en="Describe your company, target audience, style you imagine and any references you like..."
+        ></textarea>
+      </div>
+
+      <button type="submit" class="form-submit" data-pt="Enviar Mensagem →" data-en="Send Message →">
+        Enviar Mensagem →
+      </button>
+
+      <!-- Mensagem de feedback -->
+      <p id="form-feedback" style="display:none; margin-top:1rem; font-size:13px; letter-spacing:1px;"></p>
+
+    </form>
+  </div>
+</section>
+
+<script>
+async function handleSubmit(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const btn = form.querySelector('.form-submit');
+  const feedback = document.getElementById('form-feedback');
+
+  btn.textContent = 'Enviando...';
+  btn.disabled = true;
+
+  try {
+    const response = await fetch('https://formspree.io/f/mkopezlr', {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      btn.textContent = 'Mensagem enviada! ✓';
+      btn.style.background = '#2a7a2a';
+      btn.style.color = '#fff';
+      feedback.textContent = 'Obrigado! Responderei em até 24 horas.';
+      feedback.style.color = '#2a7a2a';
+      feedback.style.display = 'block';
+      form.reset();
+    } else {
+      const data = await response.json();
+      throw new Error(data?.errors?.[0]?.message || 'Erro ao enviar');
+    }
+  } catch (err) {
+    btn.textContent = 'Erro ao enviar. Tente novamente.';
+    btn.style.background = '#7a2a2a';
+    btn.style.color = '#fff';
+    feedback.textContent = 'Algo deu errado. Tente novamente ou entre em contato pelo WhatsApp.';
+    feedback.style.color = '#c0392b';
+    feedback.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    setTimeout(() => {
+      btn.textContent = 'Enviar Mensagem →';
+      btn.style.background = '';
+      btn.style.color = '';
+      feedback.style.display = 'none';
+    }, 5000);
+  }
+}
+</script>
+    <div class="contato-links reveal">
+      <a href="mailto:seuemail@email.com" class="contato-link">
+        <span class="contato-link-label" data-pt="E-mail" data-en="Email">E-mail</span>
+        <!-- TROQUE PELO SEU EMAIL -->
+        <span class="contato-link-value">victorhdps.dev@email.com</span>
+      </a>
+      <a href="https://instagram.com/seuusuario" target="_blank" class="contato-link">
+        <span class="contato-link-label" data-pt="Instagram" data-en="Instagram">Instagram</span>
+        <!-- TROQUE PELO SEU INSTAGRAM -->
+        <span class="contato-link-value">@victorhdps.dev</span>
+      </a>
+      <a href="https://wa.me/5500000000000" target="_blank" class="contato-link">
+        <span class="contato-link-label" data-pt="WhatsApp" data-en="WhatsApp">WhatsApp</span>
+        <!-- TROQUE PELO SEU NÚMERO -->
+        <span class="contato-link-value">+55 (16) 99110-7005</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">M<span>.</span>Design</span>
+  <span class="footer-copy" data-pt="© 2026 Victor Hugo — Todos os direitos reservados" data-en="© 2026 Victor Hugo — All rights reserved">© 2026 Victor Hugo — Todos os direitos reservados</span>
+  <div class="footer-socials">
+    <!-- TROQUE OS LINKS PELOS SEUS -->
+    <a href="https://instagram.com/victorhdps.dev" target="_blank" class="footer-social">Instagram</a>
+    <a href="https://linkedin.com/in/victorhdps.dev" target="_blank" class="footer-social">LinkedIn</a>
+  </div>
+</footer>
+
+<div class="lightbox-overlay" id="lightboxOverlay" aria-hidden="true">
+  <div class="lightbox-content">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fechar imagem">×</button>
+    <img src="" alt="" class="lightbox-img" id="lightboxImage">
+  </div>
+</div>
+
+<script>
+// Cursor customizado
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 60);
+});
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// Filtro portfólio (visual only)
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// Form submit
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'Mensagem enviada! ✓';
+  btn.style.background = '#2a7a2a';
+  btn.style.color = '#fff';
+  setTimeout(() => {
+    btn.textContent = 'Enviar Mensagem →';
+    btn.style.background = '';
+    btn.style.color = '';
+    e.target.reset();
+  }, 3000);
+}
+
+// Language switch
+let currentLang = 'pt';
+document.getElementById('lang-switch').addEventListener('click', (e) => {
+  e.preventDefault();
+  currentLang = currentLang === 'pt' ? 'en' : 'pt';
+  document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+  document.querySelectorAll('[data-pt]').forEach(el => {
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      el.placeholder = el.getAttribute(`data-${currentLang}`);
+    } else if (el.tagName === 'OPTION') {
+      el.textContent = el.getAttribute(`data-${currentLang}`);
+    } else {
+      el.innerHTML = el.getAttribute(`data-${currentLang}`);
+    }
+  });
+});
+
+// Lightbox for portfolio images
+const lightboxOverlay = document.getElementById('lightboxOverlay');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxClose = document.getElementById('lightboxClose');
+
+function openLightbox(image) {
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt || 'Projeto';
+  lightboxOverlay.classList.add('visible');
+  lightboxOverlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lightboxOverlay.classList.remove('visible');
+  lightboxOverlay.setAttribute('aria-hidden', 'true');
+  lightboxImage.src = '';
+  document.body.style.overflow = '';
+}
+
+const projectImagePattern = /^assets\/projeto-\d+\.png$/;
+document.querySelectorAll('.portfolio-card img').forEach(img => {
+  const src = img.getAttribute('src');
+  if (src && projectImagePattern.test(src)) {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', () => openLightbox(img));
+  }
+});
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightboxOverlay.addEventListener('click', (event) => {
+  if (event.target === lightboxOverlay) {
+    closeLightbox();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && lightboxOverlay.classList.contains('visible')) {
+    closeLightbox();
+  }
+});
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 60) {
+    nav.style.background = 'rgba(10,10,10,0.96)';
+  } else {
+    nav.style.background = 'linear-gradient(to bottom, rgba(10,10,10,0.95), transparent)';
+  }
+});
+</script>
+
+</body>
+</html>
